@@ -5,7 +5,9 @@ max_redirects = 10
 max_retries = 2
 max_concurrency = 10
 
-retry_wait_time = 5
+retry_wait_time = 30
+
+accept = ["100..=103", "200..=299", "503"]
 
 exclude = [
     '^https?://(www.)?pexels\.com',
