@@ -182,7 +182,12 @@ If you have a choice, using a domain/subdomain should always be the preferred so
 
 If you want to deploy your site to a subdirectory of your domain, some extra steps are required:
 
-- Configure your Hugo base URL e.g. `baseURL = http://localhost/demo/`.
+- Include the deployment path when building the site, e.g. `hugo --baseURL https://example.org/demo/`.
+  Changing the HTML base after the build does not change URLs in the search JSON files.
+  For an English site, check that `public/search/en.config.min.json` points to
+  `/demo/search/en.data.min.json` and that the page links in that file start with `/demo/`.
+  If they start at the domain root, rebuild and redeploy both the pages and the search files.
+  Setting `relativeURLs` alone does not supply the missing deployment path.
 - Don't use `relativeURLs: false` nor `canonifyURLs: true` as is can cause unwanted side effects!
 
 There are two ways to get Markdown links or images working:
